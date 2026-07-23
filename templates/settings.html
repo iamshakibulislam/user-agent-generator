@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #0f172a;
+            display: flex;
+            min-height: 100vh;
+            color: #e2e8f0;
+        }
+
+        .sidebar {
+            width: 260px;
+            background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+            border-right: 1px solid #1e293b;
+            display: flex; flex-direction: column;
+            padding: 1.5rem 0;
+            position: fixed; top: 0; left: 0; bottom: 0;
+        }
+        .sidebar-brand {
+            padding: 0 1.5rem 1.5rem;
+            border-bottom: 1px solid #1e293b; margin-bottom: 1rem;
+        }
+        .sidebar-brand h2 {
+            font-size: 1.3rem; font-weight: 700;
+            background: linear-gradient(135deg, #818cf8, #c084fc);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .nav-section { flex: 1; padding: 0 0.75rem; }
+        .nav-item {
+            display: flex; align-items: center; gap: 0.85rem;
+            padding: 0.8rem 1rem; margin-bottom: 0.3rem;
+            border-radius: 10px; text-decoration: none;
+            color: #94a3b8; font-weight: 500; font-size: 0.95rem;
+            transition: all 0.2s; cursor: pointer; border: none; background: none; width: 100%;
+        }
+        .nav-item:hover { background: rgba(99,102,241,0.1); color: #e2e8f0; }
+        .nav-item.active {
+            background: linear-gradient(135deg, rgba(99,102,241,0.2), rgba(139,92,246,0.15));
+            color: #a5b4fc; border: 1px solid rgba(99,102,241,0.25);
+        }
+        .nav-item i { width: 20px; text-align: center; font-size: 1.05rem; }
+        .sidebar-footer { padding: 1rem 0.75rem 0; border-top: 1px solid #1e293b; margin-top: 0.5rem; }
+        .logout-btn {
+            display: flex; align-items: center; gap: 0.85rem;
+            padding: 0.8rem 1rem; border-radius: 10px;
+            color: #f87171; font-weight: 500; font-size: 0.95rem;
+            width: 100%; border: none; background: none; cursor: pointer;
+            transition: all 0.2s;
+        }
+        .logout-btn:hover { background: rgba(248,113,113,0.1); }
+
+        .main-content {
+            margin-left: 260px;
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            padding: 3rem 2rem;
+        }
+
+        .settings-card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 14px;
+            padding: 2rem;
+            width: 100%;
+            max-width: 480px;
+            align-self: flex-start;
+        }
+
+        .settings-card h1 {
+            font-size: 1.4rem; font-weight: 700; color: #f1f5f9;
+            margin-bottom: 0.3rem;
+        }
+        .settings-card .subtitle {
+            color: #64748b; font-size: 0.9rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .messages { margin-bottom: 1.25rem; }
+        .msg {
+            padding: 0.7rem 0.9rem; border-radius: 10px;
+            font-size: 0.85rem; margin-bottom: 0.5rem;
+        }
+        .msg-success { background: rgba(34,197,94,0.12); color: #4ade80; border: 1px solid rgba(34,197,94,0.2); }
+        .msg-error { background: rgba(248,113,113,0.12); color: #f87171; border: 1px solid rgba(248,113,113,0.2); }
+
+        .form-group { margin-bottom: 1.1rem; }
+        .form-group label {
+            display: block; font-size: 0.85rem; font-weight: 600;
+            color: #94a3b8; margin-bottom: 0.4rem;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 0.65rem 0.8rem;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            color: #e2e8f0;
+            font-size: 0.9rem; font-family: inherit;
+        }
+        .form-group input:focus { outline: none; border-color: #6366f1; }
+
+        .field-errors {
+            color: #f87171; font-size: 0.78rem;
+            margin-top: 0.3rem; list-style: none;
+        }
+
+        .divider {
+            border: none;
+            border-top: 1px solid #334155;
+            margin: 1.5rem 0;
+        }
+
+        .save-btn {
+            width: 100%;
+            padding: 0.8rem;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-size: 0.95rem; font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s;
+            font-family: inherit;
+        }
+        .save-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 30px rgba(99,102,241,0.4);
+        }
+        .save-btn:active { transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+<aside class="sidebar">
+    <div class="sidebar-brand"><h2>UserAgentTool</h2></div>
+    <nav class="nav-section">
+        <a href="{% url 'dashboard' %}" class="nav-item"><i class="fa-solid fa-grid-2"></i> Dashboard</a>
+        <a href="{% url 'user_agent' %}" class="nav-item"><i class="fa-solid fa-robot"></i> User Agent</a>
+        <a href="{% url 'billing' %}" class="nav-item"><i class="fa-solid fa-credit-card"></i> Billing</a>
+        <a href="{% url 'settings' %}" class="nav-item active"><i class="fa-solid fa-gear"></i> Settings</a>
+    </nav>
+    <div class="sidebar-footer">
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+        </form>
+    </div>
+</aside>
+
+<main class="main-content">
+    <div class="settings-card">
+        <h1><i class="fa-solid fa-gear"></i> Settings</h1>
+        <p class="subtitle">Manage your profile and password</p>
+
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+            <div class="msg {% if message.tags == 'success' %}msg-success{% else %}msg-error{% endif %}">{{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="id_name">Display Name</label>
+                <input type="text" name="name" id="id_name" value="{{ form.name.value|default:user.name }}">
+                {% if form.name.errors %}
+                <ul class="field-errors">{% for e in form.name.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+                {% endif %}
+            </div>
+
+            <hr class="divider">
+
+            <div class="form-group">
+                <label for="id_old_password">Current Password</label>
+                <input type="password" name="old_password" id="id_old_password" placeholder="Leave blank to keep current password">
+                {% if form.old_password.errors %}
+                <ul class="field-errors">{% for e in form.old_password.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="id_new_password1">New Password</label>
+                <input type="password" name="new_password1" id="id_new_password1" required>
+                {% if form.new_password1.errors %}
+                <ul class="field-errors">{% for e in form.new_password1.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="id_new_password2">Confirm New Password</label>
+                <input type="password" name="new_password2" id="id_new_password2" required>
+                {% if form.new_password2.errors %}
+                <ul class="field-errors">{% for e in form.new_password2.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+                {% endif %}
+            </div>
+
+            <button type="submit" class="save-btn">
+                <i class="fa-solid fa-floppy-disk"></i> Save Changes
+            </button>
+        </form>
+    </div>
+</main>
+
+</body>
+</html>

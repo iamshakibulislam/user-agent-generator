@@ -1,0 +1,140 @@
+import random
+
+# Latest iPhone devices (iPhone 12 to iPhone 16 Pro Max) and their iOS ranges
+device_ios_ranges = {
+    # iPhone 12 Series
+    "iPhone13,1": ("14.1", "18.3"), # iPhone 12 mini
+    "iPhone13,2": ("14.1", "18.3"), # iPhone 12
+    "iPhone13,3": ("14.1", "18.3"), # iPhone 12 Pro
+    "iPhone13,4": ("14.1", "18.3"), # iPhone 12 Pro Max
+    
+    # iPhone 13 Series
+    "iPhone14,4": ("15.0", "18.3"), # iPhone 13 mini
+    "iPhone14,5": ("15.0", "18.3"), # iPhone 13
+    "iPhone14,2": ("15.0", "18.3"), # iPhone 13 Pro
+    "iPhone14,3": ("15.0", "18.3"), # iPhone 13 Pro Max
+    
+    # iPhone 14 Series
+    "iPhone14,7": ("16.0", "18.3"), # iPhone 14
+    "iPhone14,8": ("16.0", "18.3"), # iPhone 14 Plus
+    "iPhone15,2": ("16.0", "18.3"), # iPhone 14 Pro
+    "iPhone15,3": ("16.0", "18.3"), # iPhone 14 Pro Max
+    
+    # iPhone 15 Series
+    "iPhone15,4": ("17.0", "18.3"), # iPhone 15
+    "iPhone15,5": ("17.0", "18.3"), # iPhone 15 Plus
+    "iPhone16,1": ("17.0", "18.3"), # iPhone 15 Pro
+    "iPhone16,2": ("17.0", "18.3"), # iPhone 15 Pro Max
+    
+    # iPhone 16 Series (New Models)
+    "iPhone17,3": ("18.0", "18.3"), # iPhone 16
+    "iPhone17,4": ("18.0", "18.3"), # iPhone 16 Plus
+    "iPhone17,1": ("18.0", "18.3"), # iPhone 16 Pro
+    "iPhone17,2": ("18.0", "18.3"), # iPhone 16 Pro Max
+}
+
+# Updated iOS versions with exact Build Numbers and WebKit Versions
+ios_versions = {
+    # iOS 16
+    ("16.0", "20A362", "605.1.15"), ("16.1", "20B82", "605.1.15"), 
+    ("16.5", "20F66", "605.1.15"), ("16.6", "20G75", "605.1.15"),
+    # iOS 17
+    ("17.0", "21A329", "605.1.15"), ("17.1", "21B74", "605.1.15"), 
+    ("17.2", "21C62", "605.1.15"), ("17.4", "21E219", "605.1.15"),
+    ("17.5", "21F79", "605.1.15"), ("17.6", "21G80", "605.1.15"),
+    # iOS 18 (New Updates)
+    ("18.0", "22A3354", "605.1.15"), ("18.0.1", "22A346", "605.1.15"),
+    ("18.1", "22B83", "605.1.15"), ("18.1.1", "22B91", "605.1.15"),
+    ("18.2", "22C152", "605.1.15"), ("18.3", "22D63", "605.1.15")
+}
+
+# Latest Facebook iOS App Versions & FBBV
+fb_versions = {
+
+       "569.0.0.55.71": "1012639507",
+      "568.0.0.66.71": "1009145310", 
+      "566.1.0.59.72": "998154334",                   
+
+}
+
+# FBBV to FBRV Prefix mapping
+prefix_map = {
+    "1012639507": "101",
+    "1009145310": "100", 
+    "998154334": "998",            
+}
+languages = ["en_US", "en_GB", "es_US", "fr_FR"]
+screen_scaling = ["2", "3"]
+iabmv_options = ["1"]
+
+fbrv_used = set()
+
+def parse_ios_version(version):
+    return tuple(map(int, version.split('.')))
+
+def generate_unique_fbrv(fb_build):
+    prefix = prefix_map.get(fb_build, "700")
+    while True:
+        suffix = "".join(random.choices("0123456789", k=6))
+        fbrv = prefix + suffix
+        if fbrv not in fbrv_used:
+            fbrv_used.add(fbrv)
+            return fbrv
+
+def generate_user_agent():
+    device_model = random.choice(list(device_ios_ranges.keys()))
+    min_ios_str, max_ios_str = device_ios_ranges[device_model]
+
+    min_ios = parse_ios_version(min_ios_str)
+    max_ios = parse_ios_version(max_ios_str)
+
+    valid_ios_versions = [
+        v for v in ios_versions
+        if min_ios <= parse_ios_version(v[0]) <= max_ios
+    ]
+
+    if not valid_ios_versions:
+        return generate_user_agent()
+
+    ios_version, ios_build, webkit_version = random.choice(valid_ios_versions)
+    fb_version, fb_build = random.choice(list(fb_versions.items()))
+
+    fbss = random.choice(screen_scaling)
+    language = random.choice(languages)
+
+    extra = ""
+    fbrv_part = ""
+
+    if random.random() < 0.1:
+        extra = ";FBOP/80"
+    else:
+        fbrv = generate_unique_fbrv(fb_build)
+        fbrv_part = f";FBOP/5;FBRV/{fbrv}"
+
+        if random.random() < 0.9:
+            fbrv_part += f";IABMV/{random.choice(iabmv_options)}"
+
+    return (f"Mozilla/5.0 (iPhone; CPU iPhone OS {ios_version.replace('.', '_')} like Mac OS X) "
+            f"AppleWebKit/{webkit_version} (KHTML, like Gecko) Mobile/{ios_build} "
+            f"[FBAN/FBIOS;FBAV/{fb_version};FBBV/{fb_build};FBDV/{device_model};FBMD/iPhone;FBSN/iOS;"
+            f"FBSV/{ios_version};FBSS/{fbss};FBID/phone;FBLC/{language}{extra}{fbrv_part}]")
+
+if __name__ == "__main__":
+    user_agents = set()
+    num_to_generate = 5000
+    output_filename = "user_agents.txt"
+
+    print(f"Generating {num_to_generate} unique iPhone User-Agents...")
+
+    while len(user_agents) < num_to_generate:
+        user_agents.add(generate_user_agent())
+
+    try:
+        with open(output_filename, "w") as f:
+            for ua in user_agents:
+                f.write(ua + "\n")
+
+        print(f"\n✅ Success! {len(user_agents)} unique User-Agents have been generated and saved to '{output_filename}'.")
+
+    except Exception as e:
+        print(f"\n❌ Error: Failed to write to file. Reason: {e}")

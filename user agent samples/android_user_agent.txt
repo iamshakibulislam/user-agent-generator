@@ -1,0 +1,99 @@
+Mozilla/5.0 (Linux; Android 16; CPH2179) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.7444.102 Mobile Safari/537.36
+
+Mozilla/5.0 (Linux; Android 11; SM-S926N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.7444.102 Mobile Safari/537.36
+
+Mozilla/5.0 (Linux; Android 16; 2105110G) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.7444.102 Mobile Safari/537.36
+
+Mozilla/5.0 (Linux; Android 16; CPH2581) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.7444.102 Mobile Safari/537.36
+
+Mozilla/5.0 (Linux; Android 10; RMX3810) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.7444.102 Mobile Safari/537.36
+
+Mozilla/5.0 (Linux; Android 16; CPH2527) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.7444.102 Mobile Safari/537.36
+
+Mozilla/5.0 (Linux; Android 14; 22101316C) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.7444.102 Mobile Safari/537.36
+
+Mozilla/5.0 (Linux; Android 14; SM-A356E) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.7444.102 Mobile Safari/537.36
+
+Mozilla/5.0 (Linux; Android 15; RMX3780) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.7444.102 Mobile Safari/537.36
+
+Mozilla/5.0 (Linux; Android 12; RMX3720) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.7444.102 Mobile Safari/537.36
+
+Mozilla/5.0 (Linux; Android 10; XT2239-2) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.7444.102 Mobile Safari/537.36
+
+Mozilla/5.0 (Linux; Android 16; LIO-AL00) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.7444.102 Mobile Safari/537.36
+
+Mozilla/5.0 (Linux; Android 13; V2237) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.7444.102 Mobile Safari/537.36
+
+Mozilla/5.0 (Linux; Android 14; CPH2333) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.7444.102 Mobile Safari/537.36
+
+Mozilla/5.0 (Linux; Android 16; RMX3800) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.7444.102 Mobile Safari/537.36
+
+Mozilla/5.0 (Linux; Android 13; SM-A736B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.7444.102 Mobile Safari/537.36
+
+Mozilla/5.0 (Linux; Android 16; RMX3741) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.7444.102 Mobile Safari/537.36
+
+Mozilla/5.0 (Linux; Android 16; SM-F900F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.7444.102 Mobile Safari/537.36
+
+Mozilla/5.0 (Linux; Android 13; SM-A145F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.7444.102 Mobile Safari/537.36
+
+Mozilla/5.0 (Linux; Android 13; CPH2447) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.7444.102 Mobile Safari/537.36
+
+Mozilla/5.0 (Linux; Android 12; RMX3910) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.7444.102 Mobile Safari/537.36
+
+Mozilla/5.0 (Linux; Android 15; SM-S911N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.7444.102 Mobile Safari/537.36
+
+Mozilla/5.0 (Linux; Android 14; XT2341-2) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.7444.102 Mobile Safari/537.36
+
+Mozilla/5.0 (Linux; Android 16; RMX3741) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.7444.102 Mobile Safari/537.36
+
+Mozilla/5.0 (Linux; Android 16; REA-AN10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.7444.102 Mobile Safari/537.36
+
+Mozilla/5.0 (Linux; Android 12; SM-M055F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.7444.102 Mobile Safari/537.36
+
+Mozilla/5.0 (Linux; Android 15; CPH2401) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.7444.102 Mobile Safari/537.36
+
+Mozilla/5.0 (Linux; Android 12; 23021RAAEG) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.7444.102 Mobile Safari/537.36
+
+Mozilla/5.0 (Linux; Android 15; CPH2449) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.7444.102 Mobile Safari/537.36
+
+Mozilla/5.0 (Linux; Android 12; 2210132G) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.7444.102 Mobile Safari/537.36
+
+Mozilla/5.0 (Linux; Android 16; BVL-AN16) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.7444.102 Mobile Safari/537.36
+
+Mozilla/5.0 (Linux; Android 13; RMX3310) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.7444.102 Mobile Safari/537.36
+
+Mozilla/5.0 (Linux; Android 13; 22101316I) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.7444.102 Mobile Safari/537.36
+
+Mozilla/5.0 (Linux; Android 16; RMX3921) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.7444.102 Mobile Safari/537.36
+
+Mozilla/5.0 (Linux; Android 12; RMX3640) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.7444.102 Mobile Safari/537.36
+
+Mozilla/5.0 (Linux; Android 16; CPH2051) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.7444.102 Mobile Safari/537.36
+
+Mozilla/5.0 (Linux; Android 15; SM-G996B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.7444.102 Mobile Safari/537.36
+
+Mozilla/5.0 (Linux; Android 11; RMX3320) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.7444.102 Mobile Safari/537.36
+
+Mozilla/5.0 (Linux; Android 15; OCE-AN50) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.7444.102 Mobile Safari/537.36
+
+Mozilla/5.0 (Linux; Android 11; LIO-AL00) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.7444.102 Mobile Safari/537.36
+
+Mozilla/5.0 (Linux; Android 13; 23028RA60L) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.7444.102 Mobile Safari/537.36
+
+Mozilla/5.0 (Linux; Android 11; XT2307-1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.7444.102 Mobile Safari/537.36
+
+Mozilla/5.0 (Linux; Android 15; V2318) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.7444.102 Mobile Safari/537.36
+
+Mozilla/5.0 (Linux; Android 12; V2097) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.7444.102 Mobile Safari/537.36
+
+Mozilla/5.0 (Linux; Android 14; CPH2349) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.7444.102 Mobile Safari/537.36
+
+Mozilla/5.0 (Linux; Android 10; SM-F707B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.7444.102 Mobile Safari/537.36
+
+Mozilla/5.0 (Linux; Android 15; DN2101) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.7444.102 Mobile Safari/537.36
+
+Mozilla/5.0 (Linux; Android 15; CPH2139) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.7444.102 Mobile Safari/537.36
+
+Mozilla/5.0 (Linux; Android 16; CPH2451) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.7444.102 Mobile Safari/537.36
+
+Mozilla/5.0 (Linux; Android 15; Infinix X6833) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.7444.102 Mobile Safari/537.36

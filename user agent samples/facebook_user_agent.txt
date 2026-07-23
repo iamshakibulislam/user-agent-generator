@@ -1,0 +1,19 @@
+Mozilla/5.0 (Linux; Android 10; V2253 Build/TQ1A.230105.002; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/142.0.7444.102 Mobile Safari/537.36 [FB_IAB/FB4A;FBAV/540.0.0.44.68;]
+
+Mozilla/5.0 (Linux; Android 12; CPH2399 Build/SQ3A.220605.009.B1; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/142.0.7444.102 Mobile Safari/537.36 [FB_IAB/FB4A;FBAV/540.0.0.44.68;]
+
+Mozilla/5.0 (Linux; Android 10; RMX3741 Build/AP1A.240705.007.A1; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/142.0.7444.102 Mobile Safari/537.36 [FB_IAB/FB4A;FBAV/540.0.0.44.68;]
+
+Mozilla/5.0 (Linux; Android 11; SM-G973F Build/BP2A.250605.031.A3; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/142.0.7444.102 Mobile Safari/537.36 [FB_IAB/FB4A;FBAV/540.0.0.44.68;]
+
+Mozilla/5.0 (Linux; Android 10; RMX3392 Build/SQ3A.220605.009.B1; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/142.0.7444.102 Mobile Safari/537.36 [FB_IAB/FB4A;FBAV/540.0.0.44.68;]
+
+Mozilla/5.0 (Linux; Android 11; CPH2457 Build/TKQ1.230705.001; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/142.0.7444.102 Mobile Safari/537.36 [FB_IAB/FB4A;FBAV/540.0.0.44.68;]
+
+Mozilla/5.0 (Linux; Android 15; TECNO-CK7n Build/SP1A.210812.016.C1; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/142.0.7444.102 Mobile Safari/537.36 [FB_IAB/FB4A;FBAV/540.0.0.44.68;]
+
+Mozilla/5.0 (Linux; Android 14; SM-S921N Build/AP3A.241005.015.A1; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/142.0.7444.102 Mobile Safari/537.36 [FB_IAB/FB4A;FBAV/540.0.0.44.68;]
+
+Mozilla/5.0 (Linux; Android 14; SM-F946B Build/SP2A.220405.004; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/142.0.7444.102 Mobile Safari/537.36 [FB_IAB/FB4A;FBAV/540.0.0.44.68;]
+
+Mozilla/5.0 (Linux; Android 11; RMX3640 Build/BP1A.250901.027; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/142.0.7444.102 Mobile Safari/537.36 [FB_IAB/FB4A;FBAV/540.0.0.44.68;]

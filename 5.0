@@ -1,0 +1,5 @@
+Defaulting to user installation because normal site-packages is not writeable
+Requirement already satisfied: django in C:\Users\iamsh\AppData\Roaming\Python\Python313\site-packages (5.2.4)
+Requirement already satisfied: asgiref>=3.8.1 in C:\Users\iamsh\AppData\Roaming\Python\Python313\site-packages (from django) (3.9.1)
+Requirement already satisfied: sqlparse>=0.3.1 in C:\Users\iamsh\AppData\Roaming\Python\Python313\site-packages (from django) (0.5.3)
+Requirement already satisfied: tzdata in C:\Users\iamsh\AppData\Roaming\Python\Python313\site-packages (from django) (2025.2)

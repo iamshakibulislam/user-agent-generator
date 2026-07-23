@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #0f172a;
+            display: flex;
+            min-height: 100vh;
+            color: #e2e8f0;
+        }
+
+        .sidebar {
+            width: 260px;
+            background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+            border-right: 1px solid #1e293b;
+            display: flex; flex-direction: column;
+            padding: 1.5rem 0;
+            position: fixed; top: 0; left: 0; bottom: 0;
+        }
+        .sidebar-brand {
+            padding: 0 1.5rem 1.5rem;
+            border-bottom: 1px solid #1e293b; margin-bottom: 1rem;
+        }
+        .sidebar-brand h2 {
+            font-size: 1.3rem; font-weight: 700;
+            background: linear-gradient(135deg, #818cf8, #c084fc);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .nav-section { flex: 1; padding: 0 0.75rem; }
+        .nav-item {
+            display: flex; align-items: center; gap: 0.85rem;
+            padding: 0.8rem 1rem; margin-bottom: 0.3rem;
+            border-radius: 10px; text-decoration: none;
+            color: #94a3b8; font-weight: 500; font-size: 0.95rem;
+            transition: all 0.2s; cursor: pointer; border: none; background: none; width: 100%;
+        }
+        .nav-item:hover { background: rgba(99,102,241,0.1); color: #e2e8f0; }
+        .nav-item.active {
+            background: linear-gradient(135deg, rgba(99,102,241,0.2), rgba(139,92,246,0.15));
+            color: #a5b4fc; border: 1px solid rgba(99,102,241,0.25);
+        }
+        .nav-item i { width: 20px; text-align: center; font-size: 1.05rem; }
+        .sidebar-footer { padding: 1rem 0.75rem 0; border-top: 1px solid #1e293b; margin-top: 0.5rem; }
+        .logout-btn {
+            display: flex; align-items: center; gap: 0.85rem;
+            padding: 0.8rem 1rem; border-radius: 10px;
+            color: #f87171; font-weight: 500; font-size: 0.95rem;
+            width: 100%; border: none; background: none; cursor: pointer;
+            transition: all 0.2s;
+        }
+        .logout-btn:hover { background: rgba(248,113,113,0.1); }
+
+        .main-content {
+            margin-left: 260px;
+            flex: 1;
+            padding: 2.5rem;
+        }
+
+        .greeting {
+            display: flex; align-items: flex-end; justify-content: space-between;
+            margin-bottom: 2rem; gap: 1.5rem; flex-wrap: wrap;
+        }
+        .greeting h1 {
+            font-size: 2rem; font-weight: 700; color: #f1f5f9;
+        }
+        .greeting h1 span {
+            background: linear-gradient(135deg, #818cf8, #c084fc);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .greeting p { color: #64748b; margin-top: 0.3rem; font-size: 1.05rem; }
+        .date-picker {
+            display: flex; align-items: center; gap: 0.5rem;
+        }
+        .date-picker input {
+            padding: 0.5rem 0.75rem;
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            color: #e2e8f0;
+            font-size: 0.9rem; font-family: inherit;
+            cursor: pointer;
+        }
+        .date-picker input:focus { outline: none; border-color: #6366f1; }
+        .date-picker input::-webkit-calendar-picker-indicator {
+            filter: invert(0.7); cursor: pointer;
+        }
+        .date-picker label {
+            font-size: 0.85rem; font-weight: 500; color: #94a3b8;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 2rem;
+        }
+        .stat-card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 14px;
+            padding: 1.5rem;
+            transition: border-color 0.2s;
+        }
+        .stat-card:hover { border-color: #6366f1; }
+        .stat-card .icon {
+            width: 44px; height: 44px; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem; margin-bottom: 1rem;
+        }
+        .icon-purple { background: rgba(139,92,246,0.15); color: #a78bfa; }
+        .icon-green  { background: rgba(34,197,94,0.15);  color: #4ade80; }
+        .icon-blue   { background: rgba(59,130,246,0.15); color: #60a5fa; }
+        .icon-amber  { background: rgba(251,191,36,0.15);  color: #fbbf24; }
+        .stat-card h3 { font-size: 1.75rem; font-weight: 700; color: #f1f5f9; }
+        .stat-card span { font-size: 0.85rem; color: #64748b; display: block; margin-top: 0.2rem; }
+
+        .analytics-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+            margin-bottom: 2rem;
+        }
+        @media (max-width: 900px) { .analytics-row { grid-template-columns: 1fr; } }
+        .analytics-card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 14px;
+            padding: 1.5rem;
+        }
+        .analytics-card h3 {
+            color: #e2e8f0; font-size: 1rem; margin-bottom: 1rem;
+            display: flex; align-items: center; gap: 0.5rem;
+        }
+        .breakdown-list { list-style: none; }
+        .breakdown-list li {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0.55rem 0;
+            border-bottom: 1px solid #1e293b;
+            font-size: 0.88rem;
+        }
+        .breakdown-list li:last-child { border-bottom: none; }
+        .breakdown-name { color: #cbd5e1; display: flex; align-items: center; gap: 0.5rem; }
+        .breakdown-count {
+            color: #64748b; font-weight: 600; font-size: 0.85rem;
+            background: #0f172a; padding: 0.2rem 0.6rem; border-radius: 6px;
+        }
+        .bar-bg {
+            flex: 1; height: 6px; background: #0f172a;
+            border-radius: 3px; margin: 0 0.75rem;
+        }
+        .bar-fill {
+            height: 100%; border-radius: 3px;
+            background: linear-gradient(90deg, #6366f1, #8b5cf6);
+            transition: width 0.4s ease;
+        }
+        .empty-analytics {
+            color: #64748b; font-size: 0.88rem;
+            text-align: center; padding: 1.5rem 0;
+        }
+    </style>
+</head>
+<body>
+
+<aside class="sidebar">
+    <div class="sidebar-brand"><h2>UserAgentTool</h2></div>
+    <nav class="nav-section">
+        <a href="{% url 'dashboard' %}" class="nav-item active"><i class="fa-solid fa-grid-2"></i> Dashboard</a>
+        <a href="{% url 'user_agent' %}" class="nav-item"><i class="fa-solid fa-robot"></i> User Agent</a>
+        <a href="{% url 'billing' %}" class="nav-item"><i class="fa-solid fa-credit-card"></i> Billing</a>
+        <a href="{% url 'settings' %}" class="nav-item"><i class="fa-solid fa-gear"></i> Settings</a>
+    </nav>
+    <div class="sidebar-footer">
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+        </form>
+    </div>
+</aside>
+
+<main class="main-content">
+    <div class="greeting">
+        <div>
+            <h1>Hello, <span>{{ user.name }}</span>!</h1>
+            <p>Here's what's happening with your account.</p>
+        </div>
+        <div class="date-picker">
+            <label for="date-input"><i class="fa-solid fa-calendar"></i></label>
+            <input type="date" id="date-input" value="{{ selected_date }}" onchange="changeDate(this.value)">
+        </div>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="icon icon-purple"><i class="fa-solid fa-robot"></i></div>
+            <h3>{{ total_today }}</h3>
+            <span>UAs Generated — {{ selected_date }}</span>
+        </div>
+        <div class="stat-card">
+            <div class="icon icon-green"><i class="fa-solid fa-bolt"></i></div>
+            <h3>{{ gen_count }}</h3>
+            <span>Generation Runs</span>
+        </div>
+        <div class="stat-card">
+            <div class="icon icon-blue"><i class="fa-solid fa-infinity"></i></div>
+            <h3>{{ all_time_total }}</h3>
+            <span>All-Time Total</span>
+        </div>
+        <div class="stat-card">
+            <div class="icon icon-amber"><i class="fa-solid fa-crown"></i></div>
+            <h3>{{ subscription_plan }}</h3>
+            <span>Current Plan</span>
+        </div>
+    </div>
+
+    <div class="analytics-row">
+        <div class="analytics-card">
+            <h3><i class="fa-solid fa-mobile-screen"></i> Top Devices / OS</h3>
+            {% if top_os %}
+            {% with max_os=top_os.0.cnt %}
+            <ul class="breakdown-list">
+                {% for os in top_os %}
+                <li>
+                    <span class="breakdown-name"><i class="fa-solid fa-circle" style="font-size:0.45rem; color:#818cf8;"></i> {{ os.os_used }}</span>
+                    <div class="bar-bg"><div class="bar-fill" style="width:{% widthratio os.cnt max_os 100 %}%"></div></div>
+                    <span class="breakdown-count">{{ os.cnt }}</span>
+                </li>
+                {% endfor %}
+            </ul>
+            {% endwith %}
+            {% else %}
+            <div class="empty-analytics">No data for this date.</div>
+            {% endif %}
+        </div>
+
+        <div class="analytics-card">
+            <h3><i class="fa-solid fa-compass"></i> Top Browsers</h3>
+            {% if top_browser %}
+            {% with max_br=top_browser.0.cnt %}
+            <ul class="breakdown-list">
+                {% for br in top_browser %}
+                <li>
+                    <span class="breakdown-name"><i class="fa-solid fa-circle" style="font-size:0.45rem; color:#8b5cf6;"></i> {{ br.browser_used }}</span>
+                    <div class="bar-bg"><div class="bar-fill" style="width:{% widthratio br.cnt max_br 100 %}%"></div></div>
+                    <span class="breakdown-count">{{ br.cnt }}</span>
+                </li>
+                {% endfor %}
+            </ul>
+            {% endwith %}
+            {% else %}
+            <div class="empty-analytics">No data for this date.</div>
+            {% endif %}
+        </div>
+    </div>
+</main>
+
+<script>
+    function changeDate(val) {
+        window.location.href = "?date=" + val;
+    }
+    document.getElementById('date-input').value = "{{ selected_date }}";
+</script>
+
+</body>
+</html>

@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Agent Generator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #0f172a;
+            display: flex;
+            min-height: 100vh;
+            color: #e2e8f0;
+        }
+
+        .sidebar {
+            width: 260px;
+            background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+            border-right: 1px solid #1e293b;
+            display: flex; flex-direction: column;
+            padding: 1.5rem 0;
+            position: fixed; top: 0; left: 0; bottom: 0;
+        }
+        .sidebar-brand {
+            padding: 0 1.5rem 1.5rem;
+            border-bottom: 1px solid #1e293b; margin-bottom: 1rem;
+        }
+        .sidebar-brand h2 {
+            font-size: 1.3rem; font-weight: 700;
+            background: linear-gradient(135deg, #818cf8, #c084fc);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .nav-section { flex: 1; padding: 0 0.75rem; }
+        .nav-item {
+            display: flex; align-items: center; gap: 0.85rem;
+            padding: 0.8rem 1rem; margin-bottom: 0.3rem;
+            border-radius: 10px; text-decoration: none;
+            color: #94a3b8; font-weight: 500; font-size: 0.95rem;
+            transition: all 0.2s; cursor: pointer; border: none; background: none; width: 100%;
+        }
+        .nav-item:hover { background: rgba(99,102,241,0.1); color: #e2e8f0; }
+        .nav-item.active {
+            background: linear-gradient(135deg, rgba(99,102,241,0.2), rgba(139,92,246,0.15));
+            color: #a5b4fc; border: 1px solid rgba(99,102,241,0.25);
+        }
+        .nav-item i { width: 20px; text-align: center; font-size: 1.05rem; }
+        .sidebar-footer { padding: 1rem 0.75rem 0; border-top: 1px solid #1e293b; margin-top: 0.5rem; }
+        .logout-btn {
+            display: flex; align-items: center; gap: 0.85rem;
+            padding: 0.8rem 1rem; border-radius: 10px;
+            color: #f87171; font-weight: 500; font-size: 0.95rem;
+            width: 100%; border: none; background: none; cursor: pointer;
+            transition: all 0.2s;
+        }
+        .logout-btn:hover { background: rgba(248,113,113,0.1); }
+
+        .main-content {
+            margin-left: 260px; flex: 1;
+            display: flex; gap: 1.5rem;
+            padding: 1.5rem; min-height: 100vh;
+        }
+
+        .left-panel {
+            width: 460px; min-width: 460px;
+            display: flex; flex-direction: column;
+            gap: 1rem; overflow-y: auto;
+        }
+        .section {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 14px;
+            padding: 1.25rem;
+        }
+        .section-header {
+            display: flex; align-items: center; justify-content: space-between;
+            margin-bottom: 0.75rem;
+        }
+        .section-header-left {
+            display: flex; align-items: center; gap: 0.65rem;
+        }
+        .section-header h3 {
+            font-size: 0.85rem; font-weight: 600;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .multi-switch-row {
+            display: flex; align-items: center; gap: 0.35rem;
+        }
+        .multi-switch-row label.sw-label {
+            font-size: 0.7rem; font-weight: 600; color: #64748b;
+            text-transform: uppercase; letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .multi-switch-row label.sw-label.active { color: #818cf8; }
+        .mini-toggle {
+            position: relative; display: inline-block;
+            width: 32px; height: 18px; flex-shrink: 0;
+        }
+        .mini-toggle input { opacity: 0; width: 0; height: 0; }
+        .mini-slider {
+            position: absolute; cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: #334155; border-radius: 18px;
+            transition: all 0.25s;
+        }
+        .mini-slider:before {
+            position: absolute; content: "";
+            height: 13px; width: 13px;
+            left: 2.5px; bottom: 2.5px;
+            background: #64748b; border-radius: 50%;
+            transition: all 0.25s;
+        }
+        .mini-toggle input:checked + .mini-slider {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+        }
+        .mini-toggle input:checked + .mini-slider:before {
+            transform: translateX(14px); background: #fff;
+        }
+        .toggle-custom {
+            display: flex; align-items: center; gap: 0.3rem;
+            font-size: 0.72rem;
+            color: #64748b;
+            cursor: pointer;
+            background: none; border: none;
+            font-family: inherit;
+            transition: color 0.2s;
+        }
+        .toggle-custom:hover { color: #818cf8; }
+        .toggle-custom.active { color: #818cf8; }
+        .toggle-custom i { font-size: 0.65rem; }
+        .btn-row {
+            display: flex; flex-wrap: wrap; gap: 0.5rem;
+        }
+        .chip {
+            display: flex; align-items: center; gap: 0.5rem;
+            padding: 0.5rem 0.85rem;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            background: #0f172a;
+            color: #94a3b8;
+            cursor: pointer;
+            font-size: 0.83rem; font-weight: 500;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            font-family: inherit;
+            user-select: none;
+        }
+        .chip:hover { border-color: #6366f1; color: #c7d2fe; }
+        .chip.selected {
+            border-color: #818cf8;
+            background: rgba(99,102,241,0.15);
+            color: #a5b4fc;
+            box-shadow: 0 0 0 1px rgba(99,102,241,0.3);
+        }
+        .chip.selected i { color: #818cf8; }
+        .chip i { font-size: 0.92rem; }
+        .custom-area { margin-top: 0.75rem; }
+        .custom-area textarea {
+            width: 100%;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            color: #94a3b8;
+            font-size: 0.78rem;
+            font-family: 'SF Mono', 'Cascadia Code', 'Consolas', monospace;
+            padding: 0.65rem 0.8rem;
+            resize: vertical;
+            min-height: 60px;
+            line-height: 1.5;
+        }
+        .custom-area textarea:focus { outline: none; border-color: #6366f1; }
+        .custom-area textarea::placeholder { color: #475569; }
+        .custom-hint {
+            font-size: 0.7rem; color: #475569; margin-top: 0.3rem;
+        }
+
+        .random-toggle-row {
+            display: flex; align-items: center; gap: 1rem;
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 14px;
+            padding: 1rem 1.25rem;
+        }
+        .random-toggle-row span {
+            font-size: 0.9rem; font-weight: 600; color: #e2e8f0;
+        }
+        .random-toggle-row .sub-text {
+            font-size: 0.75rem; color: #64748b; font-weight: 400; margin-left: 0.3rem;
+        }
+        .toggle-switch {
+            position: relative; display: inline-block;
+            width: 48px; height: 26px; flex-shrink: 0; margin-left: auto;
+        }
+        .toggle-switch input { opacity: 0; width: 0; height: 0; }
+        .toggle-slider {
+            position: absolute; cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: #334155; border-radius: 26px;
+            transition: all 0.3s;
+        }
+        .toggle-slider:before {
+            position: absolute; content: "";
+            height: 20px; width: 20px;
+            left: 3px; bottom: 3px;
+            background: #64748b; border-radius: 50%;
+            transition: all 0.3s;
+        }
+        .toggle-switch input:checked + .toggle-slider {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+        }
+        .toggle-switch input:checked + .toggle-slider:before {
+            transform: translateX(22px); background: #fff;
+        }
+
+        .qty-row {
+            display: flex; align-items: center; gap: 0.75rem;
+        }
+        .qty-row label {
+            font-size: 0.9rem; font-weight: 500; color: #94a3b8;
+        }
+        .qty-row input {
+            width: 100px;
+            padding: 0.55rem 0.75rem;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            color: #e2e8f0;
+            font-size: 0.9rem; font-family: inherit;
+        }
+        .qty-row input:focus { outline: none; border-color: #6366f1; }
+
+        .generate-btn {
+            width: 100%;
+            padding: 0.9rem;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%);
+            color: #fff;
+            font-size: 1rem; font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            letter-spacing: 0.02em;
+            font-family: inherit;
+        }
+        .generate-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 30px rgba(99,102,241,0.4);
+        }
+        .generate-btn:active { transform: translateY(0); }
+        .generate-btn:disabled {
+            opacity: 0.6; cursor: not-allowed; transform: none; box-shadow: none;
+        }
+
+        .right-panel {
+            flex: 1;
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 14px;
+            display: flex; flex-direction: column;
+            min-width: 0;
+        }
+        .right-panel-header {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid #334155;
+        }
+        .right-panel-header h3 { font-size: 0.95rem; color: #e2e8f0; }
+        .right-panel-header-actions { display: flex; align-items: center; gap: 0.75rem; }
+        .results-count { font-size: 0.8rem; color: #64748b; }
+        .copy-all-btn {
+            background: linear-gradient(135deg, rgba(99,102,241,0.15), rgba(139,92,246,0.1));
+            border: 1px solid #4338ca;
+            color: #a5b4fc;
+            padding: 0.4rem 0.85rem; border-radius: 8px;
+            cursor: pointer; font-size: 0.8rem; font-weight: 600;
+            transition: all 0.2s; white-space: nowrap; font-family: inherit;
+        }
+        .copy-all-btn:hover { background: rgba(99,102,241,0.25); color: #c7d2fe; }
+        .copy-all-btn.copied {
+            background: rgba(34,197,94,0.15); border-color: #22c55e; color: #4ade80;
+        }
+        .results-list {
+            flex: 1; overflow-y: auto;
+            padding: 0.75rem;
+            max-height: calc(100vh - 90px);
+        }
+        .ua-item {
+            display: flex; align-items: flex-start; gap: 0.75rem;
+            padding: 0.75rem;
+            background: #0f172a;
+            border: 1px solid #1e293b;
+            border-radius: 10px;
+            margin-bottom: 0.5rem;
+            transition: border-color 0.2s;
+        }
+        .ua-item:hover { border-color: #334155; }
+        .ua-item .index {
+            color: #6366f1; font-size: 0.75rem; font-weight: 700;
+            min-width: 28px; text-align: right; padding-top: 0.15rem;
+        }
+        .ua-item .ua-text {
+            flex: 1; font-size: 0.78rem; color: #cbd5e1;
+            word-break: break-all; line-height: 1.5;
+            font-family: 'SF Mono', 'Cascadia Code', 'Consolas', monospace;
+        }
+        .copy-btn {
+            background: #1e293b;
+            border: 1px solid #334155;
+            color: #94a3b8;
+            padding: 0.35rem 0.7rem; border-radius: 8px;
+            cursor: pointer; font-size: 0.75rem; font-weight: 500;
+            transition: all 0.2s; white-space: nowrap; font-family: inherit;
+        }
+        .copy-btn:hover { background: #334155; color: #e2e8f0; }
+        .copy-btn.copied {
+            background: rgba(34,197,94,0.15); border-color: #22c55e; color: #4ade80;
+        }
+        .empty-state {
+            display: flex; flex-direction: column; align-items: center;
+            justify-content: center; height: 100%;
+            color: #475569; text-align: center;
+        }
+        .empty-state i { font-size: 3rem; margin-bottom: 1rem; opacity: 0.5; }
+        .empty-state p { font-size: 0.95rem; }
+        .spinner {
+            display: inline-block; width: 18px; height: 18px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+            vertical-align: middle; margin-right: 0.5rem;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+<aside class="sidebar">
+    <div class="sidebar-brand"><h2>UserAgentTool</h2></div>
+    <nav class="nav-section">
+        <a href="{% url 'dashboard' %}" class="nav-item"><i class="fa-solid fa-grid-2"></i> Dashboard</a>
+        <a href="{% url 'user_agent' %}" class="nav-item active"><i class="fa-solid fa-robot"></i> User Agent</a>
+        <a href="{% url 'billing' %}" class="nav-item"><i class="fa-solid fa-credit-card"></i> Billing</a>
+        <a href="{% url 'settings' %}" class="nav-item"><i class="fa-solid fa-gear"></i> Settings</a>
+    </nav>
+    <div class="sidebar-footer">
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+        </form>
+    </div>
+</aside>
+
+<main class="main-content">
+    <div class="left-panel">
+
+        <!-- Device / OS -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-header-left">
+                    <h3><i class="fa-solid fa-mobile-screen"></i> Device / OS</h3>
+                    <div class="multi-switch-row">
+                        <label class="mini-toggle">
+                            <input type="checkbox" id="multi-os" onchange="onMultiToggle('os-group', this)">
+                            <span class="mini-slider"></span>
+                        </label>
+                        <label for="multi-os" class="sw-label" id="multi-os-label">Multi</label>
+                    </div>
+                </div>
+                <button class="toggle-custom" onclick="toggleCustom('os-builds', this)">
+                    <i class="fa-solid fa-chevron-down"></i> Custom Builds
+                </button>
+            </div>
+            <div class="btn-row" id="os-group">
+                <button class="chip selected" data-value="Android"><i class="fa-brands fa-android"></i> Android</button>
+                <button class="chip" data-value="iPhone"><i class="fa-brands fa-apple"></i> iPhone</button>
+                <button class="chip" data-value="iPad"><i class="fa-solid fa-tablet-screen-button"></i> iPad</button>
+                <button class="chip" data-value="Windows"><i class="fa-brands fa-windows"></i> Windows</button>
+                <button class="chip" data-value="macOS"><i class="fa-brands fa-apple"></i> macOS</button>
+            </div>
+            <div class="custom-area" id="os-builds" style="display:none;">
+                <textarea id="custom-builds" placeholder="Paste build numbers, one per line.
+TQ1A.230105.002
+10.0.22631
+10.0.19045"></textarea>
+                <div class="custom-hint">Leave empty to use built-in build numbers.</div>
+            </div>
+        </div>
+
+        <!-- Browser -->
+        <div class="section" id="browser-section">
+            <div class="section-header">
+                <div class="section-header-left">
+                    <h3><i class="fa-solid fa-compass"></i> Browser</h3>
+                    <div class="multi-switch-row">
+                        <label class="mini-toggle">
+                            <input type="checkbox" id="multi-browser" onchange="onMultiToggle('browser-group', this)">
+                            <span class="mini-slider"></span>
+                        </label>
+                        <label for="multi-browser" class="sw-label" id="multi-browser-label">Multi</label>
+                    </div>
+                </div>
+                <button class="toggle-custom" onclick="toggleCustom('browser-versions', this)">
+                    <i class="fa-solid fa-chevron-down"></i> Custom Versions
+                </button>
+            </div>
+            <div class="btn-row" id="browser-group">
+                <button class="chip selected" data-value="Chrome"><i class="fa-brands fa-chrome"></i> Chrome</button>
+                <button class="chip" data-value="Firefox"><i class="fa-brands fa-firefox-browser"></i> Firefox</button>
+                <button class="chip" data-value="Edge"><i class="fa-brands fa-edge"></i> Edge</button>
+                <button class="chip" data-value="Opera"><i class="fa-brands fa-opera"></i> Opera</button>
+                <button class="chip" data-value="Safari"><i class="fa-brands fa-safari"></i> Safari</button>
+                <button class="chip" data-value="None"><i class="fa-solid fa-ban"></i> None</button>
+            </div>
+            <div class="custom-area" id="browser-versions" style="display:none;">
+                <textarea id="custom-versions" placeholder="Paste browser versions, one per line.
+142.0.7444.102
+137.0"></textarea>
+                <div class="custom-hint">Leave empty to use built-in versions.</div>
+            </div>
+        </div>
+
+        <!-- In-App Browser -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-header-left">
+                    <h3><i class="fa-solid fa-layer-group"></i> In-App Browser</h3>
+                    <div class="multi-switch-row">
+                        <label class="mini-toggle">
+                            <input type="checkbox" id="multi-inapp" onchange="onMultiToggle('inapp-group', this)">
+                            <span class="mini-slider"></span>
+                        </label>
+                        <label for="multi-inapp" class="sw-label" id="multi-inapp-label">Multi</label>
+                    </div>
+                </div>
+                <button class="toggle-custom" onclick="toggleCustom('inapp-versions', this)">
+                    <i class="fa-solid fa-chevron-down"></i> Custom Versions
+                </button>
+            </div>
+            <div class="btn-row" id="inapp-group">
+                <button class="chip selected" data-value="None"><i class="fa-solid fa-ban"></i> None</button>
+                <button class="chip" data-value="Facebook"><i class="fa-brands fa-facebook"></i> Facebook</button>
+                <button class="chip" data-value="FBLite"><i class="fa-brands fa-facebook-messenger"></i> FBLite</button>
+                <button class="chip" data-value="Instagram"><i class="fa-brands fa-instagram"></i> Instagram</button>
+                <button class="chip" data-value="Twitter"><i class="fa-brands fa-x-twitter"></i> Twitter</button>
+                <button class="chip" data-value="LinkedIn"><i class="fa-brands fa-linkedin"></i> LinkedIn</button>
+                <button class="chip" data-value="Snapchat"><i class="fa-brands fa-snapchat"></i> Snapchat</button>
+                <button class="chip" data-value="TikTok"><i class="fa-solid fa-music"></i> TikTok</button>
+                <button class="chip" data-value="Youtube"><i class="fa-brands fa-youtube"></i> Youtube</button>
+            </div>
+            <div class="custom-area" id="inapp-versions" style="display:none;">
+                <textarea id="custom-inapp-versions" placeholder="Paste app versions, one per line.
+540.0.0.44.68
+408.0.0.0.45"></textarea>
+                <div class="custom-hint">Leave empty to use built-in versions.</div>
+            </div>
+        </div>
+
+        <!-- Country -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-header-left">
+                    <h3><i class="fa-solid fa-globe"></i> Country</h3>
+                    <div class="multi-switch-row">
+                        <label class="mini-toggle">
+                            <input type="checkbox" id="multi-country" onchange="onMultiToggle('country-group', this)">
+                            <span class="mini-slider"></span>
+                        </label>
+                        <label for="multi-country" class="sw-label" id="multi-country-label">Multi</label>
+                    </div>
+                </div>
+                <div></div>
+            </div>
+            <div class="btn-row" id="country-group">
+                <button class="chip selected" data-value="Random">🎲 Random</button>
+                <button class="chip" data-value="USA">🇺🇸 USA</button>
+                <button class="chip" data-value="UK">🇬🇧 UK</button>
+                <button class="chip" data-value="Canada">🇨🇦 Canada</button>
+                <button class="chip" data-value="Australia">🇦🇺 Australia</button>
+                <button class="chip" data-value="India">🇮🇳 India</button>
+                <button class="chip" data-value="Bangladesh">🇧🇩 Bangladesh</button>
+                <button class="chip" data-value="France">🇫🇷 France</button>
+                <button class="chip" data-value="Germany">🇩🇪 Germany</button>
+                <button class="chip" data-value="Italy">🇮🇹 Italy</button>
+                <button class="chip" data-value="Spain">🇪🇸 Spain</button>
+            </div>
+        </div>
+
+        <!-- Random All -->
+        <div class="random-toggle-row">
+            <span>🎲 Random All <span class="sub-text">— mix OS, browser, country</span></span>
+            <label class="toggle-switch">
+                <input type="checkbox" id="random-all-toggle" onchange="onRandomToggle()">
+                <span class="toggle-slider"></span>
+            </label>
+        </div>
+
+        <!-- Quantity -->
+        <div class="section">
+            <div class="qty-row">
+                <label for="qty"><i class="fa-solid fa-hashtag"></i> Quantity</label>
+                <input type="number" id="qty" value="10" min="1" max="500">
+            </div>
+        </div>
+
+        <button class="generate-btn" id="generate-btn" onclick="generate()">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> Generate User Agents
+        </button>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="right-panel">
+        <div class="right-panel-header">
+            <h3><i class="fa-solid fa-list-ul"></i> Generated User Agents</h3>
+            <div class="right-panel-header-actions">
+                <span class="results-count" id="results-count">0 results</span>
+                <button class="copy-all-btn" id="copy-all-btn" onclick="copyAll()" style="display:none;">
+                    <i class="fa-solid fa-copy"></i> Copy All
+                </button>
+            </div>
+        </div>
+        <div class="results-list" id="results-list">
+            <div class="empty-state">
+                <i class="fa-solid fa-inbox"></i>
+                <p>Select options and click Generate</p>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script>
+    const groups = {
+        'os-group': { multi: false, default: 'Android' },
+        'browser-group': { multi: false, default: 'Chrome' },
+        'inapp-group': { multi: false, default: 'None' },
+        'country-group': { multi: false, default: 'Random' },
+    };
+
+    let currentUAs = [];
+
+    function isMulti(groupId) {
+        const map = { 'os-group': 'multi-os', 'browser-group': 'multi-browser', 'inapp-group': 'multi-inapp', 'country-group': 'multi-country' };
+        const chk = document.getElementById(map[groupId]);
+        return chk ? chk.checked : false;
+    }
+
+    function onMultiToggle(groupId, checkbox) {
+        const label = document.getElementById(checkbox.id + '-label');
+        const isOn = checkbox.checked;
+        label.classList.toggle('active', isOn);
+        groups[groupId].multi = isOn;
+
+        const group = document.getElementById(groupId);
+        const chips = group.querySelectorAll('.chip');
+        const selectedCount = group.querySelectorAll('.chip.selected').length;
+
+        if (isOn) {
+            if (selectedCount === 0) {
+                chips[0].classList.add('selected');
+            }
+            group.dataset.mode = 'multi';
+        } else {
+            if (selectedCount > 1) {
+                chips.forEach(c => c.classList.remove('selected'));
+                chips[0].classList.add('selected');
+            }
+            group.dataset.mode = 'single';
+        }
+        updateBrowserVisibility();
+    }
+
+    function handleChipClick(groupId, chip) {
+        const multi = isMulti(groupId);
+
+        if (multi) {
+            const group = document.getElementById(groupId);
+            const selected = group.querySelectorAll('.chip.selected');
+            chip.classList.toggle('selected');
+
+            const afterCount = group.querySelectorAll('.chip.selected').length;
+            if (afterCount === 0) {
+                chip.classList.add('selected');
+            }
+        } else {
+            const group = document.getElementById(groupId);
+            group.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+            chip.classList.add('selected');
+
+            if (groupId === 'inapp-group' && chip.dataset.value !== 'None' && !isMulti('browser-group')) {
+                const browserGroup = document.getElementById('browser-group');
+                browserGroup.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+                const noneChip = browserGroup.querySelector('.chip[data-value="None"]');
+                if (noneChip) noneChip.classList.add('selected');
+            }
+        }
+        updateBrowserVisibility();
+    }
+
+    function setupGroup(groupId) {
+        const group = document.getElementById(groupId);
+        group.querySelectorAll('.chip').forEach(btn => {
+            btn.addEventListener('click', () => handleChipClick(groupId, btn));
+        });
+    }
+
+    setupGroup('os-group');
+    setupGroup('browser-group');
+    setupGroup('inapp-group');
+    setupGroup('country-group');
+
+    function getSelected(groupId) {
+        const group = document.getElementById(groupId);
+        const selected = group.querySelectorAll('.chip.selected');
+        const values = Array.from(selected).map(s => s.dataset.value);
+        if (isMulti(groupId)) return values;
+        return values.length > 0 ? values[0] : null;
+    }
+
+    function toggleCustom(areaId, btn) {
+        const area = document.getElementById(areaId);
+        const icon = btn.querySelector('i');
+        if (!area.style.display || area.style.display === 'none') {
+            area.style.display = 'block';
+            btn.classList.add('active');
+            icon.classList.remove('fa-chevron-down');
+            icon.classList.add('fa-chevron-up');
+        } else {
+            area.style.display = 'none';
+            btn.classList.remove('active');
+            icon.classList.remove('fa-chevron-up');
+            icon.classList.add('fa-chevron-down');
+        }
+    }
+
+    function onRandomToggle() {
+        const isRandom = document.getElementById('random-all-toggle').checked;
+        ['os-group', 'browser-group', 'inapp-group', 'country-group'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) {
+                el.style.opacity = isRandom ? '0.4' : '1';
+                el.style.pointerEvents = isRandom ? 'none' : 'auto';
+            }
+        });
+        document.querySelectorAll('.toggle-custom').forEach(t => {
+            t.style.opacity = isRandom ? '0.4' : '1';
+            t.style.pointerEvents = isRandom ? 'none' : 'auto';
+        });
+        document.querySelectorAll('.multi-switch-row').forEach(r => {
+            r.style.opacity = isRandom ? '0.4' : '1';
+            r.style.pointerEvents = isRandom ? 'none' : 'auto';
+        });
+        updateBrowserVisibility();
+    }
+
+    function updateBrowserVisibility() {
+        const isRandom = document.getElementById('random-all-toggle').checked;
+        const inappVals = getSelected('inapp-group');
+        const browserSection = document.getElementById('browser-section');
+        const hasInApp = Array.isArray(inappVals)
+            ? inappVals.some(v => v !== 'None')
+            : inappVals !== 'None';
+
+        if (isRandom) {
+            browserSection.style.opacity = '0.4';
+            browserSection.style.pointerEvents = 'none';
+        } else if (hasInApp) {
+            browserSection.style.opacity = '0.4';
+            browserSection.style.pointerEvents = 'none';
+        } else {
+            browserSection.style.opacity = '1';
+            browserSection.style.pointerEvents = 'auto';
+        }
+    }
+
+    async function generate() {
+        const btn = document.getElementById('generate-btn');
+        const resultsList = document.getElementById('results-list');
+        const resultsCount = document.getElementById('results-count');
+
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner"></span> Generating...';
+
+        const payload = {
+            os: getSelected('os-group'),
+            browser: getSelected('browser-group'),
+            inapp: getSelected('inapp-group'),
+            country: getSelected('country-group'),
+            quantity: parseInt(document.getElementById('qty').value) || 10,
+            random_all: document.getElementById('random-all-toggle').checked,
+            custom_builds: document.getElementById('custom-builds').value,
+            custom_versions: document.getElementById('custom-versions').value,
+        };
+
+        const inappVersions = document.getElementById('custom-inapp-versions').value.trim();
+        if (inappVersions) {
+            payload.custom_versions = (payload.custom_versions + '\n' + inappVersions).trim();
+        }
+
+        try {
+            const resp = await fetch('/api/generate-ua/', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            if (resp.status === 402) {
+                window.location.href = '/billing/';
+                return;
+            }
+            const data = await resp.json();
+            const uaList = data.user_agents;
+            currentUAs = uaList;
+
+            resultsCount.textContent = uaList.length + ' results';
+            resultsList.innerHTML = uaList.map((ua, i) => `
+                <div class="ua-item">
+                    <span class="index">#${i + 1}</span>
+                    <span class="ua-text">${escapeHtml(ua)}</span>
+                    <button class="copy-btn" onclick="copyUA(this, \`${escapeAttr(ua)}\`)">
+                        <i class="fa-solid fa-copy"></i> Copy
+                    </button>
+                </div>
+            `).join('');
+            document.getElementById('copy-all-btn').style.display = 'inline-block';
+        } catch (e) {
+            resultsList.innerHTML = '<div class="empty-state"><p style="color:#f87171;">Failed to generate. Try again.</p></div>';
+            resultsCount.textContent = '0 results';
+        }
+
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i> Generate User Agents';
+    }
+
+    function copyUA(btn, ua) {
+        navigator.clipboard.writeText(ua).then(() => {
+            btn.innerHTML = '<i class="fa-solid fa-check"></i> Copied';
+            btn.classList.add('copied');
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fa-solid fa-copy"></i> Copy';
+                btn.classList.remove('copied');
+            }, 2000);
+        });
+    }
+
+    function copyAll() {
+        const text = currentUAs.join('\n');
+        navigator.clipboard.writeText(text).then(() => {
+            const btn = document.getElementById('copy-all-btn');
+            btn.innerHTML = '<i class="fa-solid fa-check"></i> Copied All';
+            btn.classList.add('copied');
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fa-solid fa-copy"></i> Copy All';
+                btn.classList.remove('copied');
+            }, 2000);
+        });
+    }
+
+    function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+    function escapeAttr(text) {
+        return text.replace(/`/g, '\\`').replace(/\\/g, '\\\\');
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billing</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #0f172a;
+            display: flex;
+            min-height: 100vh;
+            color: #e2e8f0;
+        }
+
+        .sidebar {
+            width: 260px;
+            background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+            border-right: 1px solid #1e293b;
+            display: flex; flex-direction: column;
+            padding: 1.5rem 0;
+            position: fixed; top: 0; left: 0; bottom: 0;
+        }
+        .sidebar-brand {
+            padding: 0 1.5rem 1.5rem;
+            border-bottom: 1px solid #1e293b; margin-bottom: 1rem;
+        }
+        .sidebar-brand h2 {
+            font-size: 1.3rem; font-weight: 700;
+            background: linear-gradient(135deg, #818cf8, #c084fc);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .nav-section { flex: 1; padding: 0 0.75rem; }
+        .nav-item {
+            display: flex; align-items: center; gap: 0.85rem;
+            padding: 0.8rem 1rem; margin-bottom: 0.3rem;
+            border-radius: 10px; text-decoration: none;
+            color: #94a3b8; font-weight: 500; font-size: 0.95rem;
+            transition: all 0.2s; cursor: pointer; border: none; background: none; width: 100%;
+        }
+        .nav-item:hover { background: rgba(99,102,241,0.1); color: #e2e8f0; }
+        .nav-item.active {
+            background: linear-gradient(135deg, rgba(99,102,241,0.2), rgba(139,92,246,0.15));
+            color: #a5b4fc; border: 1px solid rgba(99,102,241,0.25);
+        }
+        .nav-item i { width: 20px; text-align: center; font-size: 1.05rem; }
+        .sidebar-footer { padding: 1rem 0.75rem 0; border-top: 1px solid #1e293b; margin-top: 0.5rem; }
+        .logout-btn {
+            display: flex; align-items: center; gap: 0.85rem;
+            padding: 0.8rem 1rem; border-radius: 10px;
+            color: #f87171; font-weight: 500; font-size: 0.95rem;
+            width: 100%; border: none; background: none; cursor: pointer;
+            transition: all 0.2s;
+        }
+        .logout-btn:hover { background: rgba(248,113,113,0.1); }
+
+        .main-content {
+            margin-left: 260px;
+            flex: 1;
+            padding: 2.5rem;
+            max-width: 1100px;
+        }
+
+        .page-header { margin-bottom: 2rem; }
+        .page-header h1 { font-size: 1.75rem; font-weight: 700; color: #f1f5f9; }
+        .page-header p { color: #64748b; margin-top: 0.3rem; font-size: 1rem; }
+
+        .status-card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 14px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .status-card.active { border-color: #22c55e; }
+        .status-card.pending { border-color: #f59e0b; }
+        .status-card h3 { font-size: 1rem; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; }
+        .status-card .detail-row {
+            display: flex; gap: 2rem; flex-wrap: wrap;
+            font-size: 0.9rem; color: #94a3b8;
+        }
+        .status-card .detail-row span strong { color: #e2e8f0; }
+
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.25rem;
+            margin-bottom: 2rem;
+        }
+        @media (max-width: 900px) { .plans-grid { grid-template-columns: 1fr; } }
+
+        .plan-card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 14px;
+            padding: 1.75rem;
+            text-align: center;
+            transition: all 0.25s;
+            position: relative;
+        }
+        .plan-card:hover { border-color: #6366f1; }
+        .plan-card.featured {
+            border-color: #818cf8;
+            background: linear-gradient(180deg, rgba(99,102,241,0.08) 0%, #1e293b 100%);
+        }
+        .plan-card.featured::before {
+            content: "BEST VALUE";
+            position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: #fff; font-size: 0.7rem; font-weight: 700;
+            padding: 0.25rem 0.85rem; border-radius: 8px;
+            letter-spacing: 0.05em;
+        }
+        .plan-card .plan-name {
+            font-size: 1.1rem; font-weight: 600; color: #e2e8f0;
+            margin-bottom: 0.75rem;
+        }
+        .plan-card .plan-price {
+            font-size: 2rem; font-weight: 800;
+            background: linear-gradient(135deg, #818cf8, #c084fc);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            margin-bottom: 0.25rem;
+        }
+        .plan-card .plan-duration {
+            font-size: 0.85rem; color: #64748b;
+        }
+        .plan-card .plan-desc {
+            font-size: 0.85rem; color: #94a3b8; margin: 1rem 0;
+            line-height: 1.5;
+        }
+        .plan-card .subscribe-btn {
+            width: 100%;
+            padding: 0.7rem;
+            border: 1px solid #6366f1;
+            border-radius: 10px;
+            background: rgba(99,102,241,0.1);
+            color: #a5b4fc;
+            font-size: 0.9rem; font-weight: 600;
+            cursor: pointer; font-family: inherit;
+            transition: all 0.2s;
+        }
+        .plan-card .subscribe-btn:hover {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: #fff; border-color: transparent;
+        }
+        .plan-card .subscribe-btn:disabled {
+            opacity: 0.5; cursor: not-allowed;
+        }
+        .plan-card.featured .subscribe-btn {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: #fff; border-color: transparent;
+        }
+        .plan-card.featured .subscribe-btn:hover {
+            box-shadow: 0 4px 20px rgba(99,102,241,0.4);
+        }
+
+        .payment-info {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 14px;
+            padding: 1.5rem;
+        }
+        .payment-info h3 {
+            font-size: 1rem; font-weight: 600; color: #e2e8f0;
+            margin-bottom: 1rem;
+            display: flex; align-items: center; gap: 0.5rem;
+        }
+        .payment-step {
+            display: flex; gap: 0.75rem; align-items: flex-start;
+            margin-bottom: 0.85rem;
+            font-size: 0.9rem; color: #cbd5e1;
+        }
+        .payment-step .step-num {
+            width: 28px; height: 28px; min-width: 28px;
+            border-radius: 8px;
+            background: rgba(99,102,241,0.15);
+            color: #818cf8;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 0.8rem;
+        }
+        .payment-number {
+            display: inline-block;
+            background: #0f172a;
+            border: 1px solid #334155;
+            padding: 0.35rem 0.75rem; border-radius: 8px;
+            font-weight: 700; color: #a5b4fc;
+            font-family: 'SF Mono', 'Consolas', monospace;
+            font-size: 0.9rem;
+            letter-spacing: 0.03em;
+        }
+        .payment-badges {
+            display: flex; gap: 0.75rem; margin: 0.75rem 0;
+        }
+        .payment-badge {
+            display: flex; align-items: center; gap: 0.4rem;
+            padding: 0.35rem 0.75rem;
+            border-radius: 8px;
+            font-size: 0.85rem; font-weight: 600;
+            background: rgba(99,102,241,0.1);
+            border: 1px solid rgba(99,102,241,0.2);
+            color: #a5b4fc;
+        }
+        .payment-badge img { width: 18px; height: 18px; border-radius: 4px; }
+
+        .modal-overlay {
+            display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.6); z-index: 100;
+            align-items: center; justify-content: center;
+        }
+        .modal-overlay.show { display: flex; }
+        .modal-box {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 16px;
+            padding: 2rem;
+            width: 100%; max-width: 440px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+        }
+        .modal-box h3 {
+            font-size: 1.25rem; font-weight: 700; color: #f1f5f9;
+            margin-bottom: 0.5rem;
+        }
+        .modal-box .modal-plan {
+            font-size: 0.85rem; color: #818cf8; font-weight: 600; margin-bottom: 1.25rem;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        .form-group label {
+            display: block; font-size: 0.85rem; font-weight: 500;
+            color: #94a3b8; margin-bottom: 0.35rem;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 0.65rem 0.85rem;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            color: #e2e8f0;
+            font-size: 0.9rem; font-family: inherit;
+        }
+        .form-group input:focus { outline: none; border-color: #6366f1; }
+        .modal-error {
+            color: #f87171; font-size: 0.8rem; margin-bottom: 0.75rem; display: none;
+        }
+        .modal-actions {
+            display: flex; gap: 0.75rem; margin-top: 1.25rem;
+        }
+        .modal-actions button {
+            flex: 1; padding: 0.65rem;
+            border-radius: 10px; font-size: 0.9rem; font-weight: 600;
+            cursor: pointer; font-family: inherit; border: none;
+        }
+        .btn-cancel {
+            background: #334155; color: #94a3b8;
+        }
+        .btn-cancel:hover { background: #475569; }
+        .btn-submit {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: #fff;
+        }
+        .btn-submit:hover { box-shadow: 0 4px 20px rgba(99,102,241,0.4); }
+        .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        .success-message {
+            display: none;
+            text-align: center; padding: 1rem;
+        }
+        .success-message i {
+            font-size: 2.5rem; color: #22c55e; margin-bottom: 0.75rem;
+        }
+        .success-message h4 { color: #f1f5f9; margin-bottom: 0.5rem; }
+        .success-message p { color: #94a3b8; font-size: 0.9rem; }
+
+        .spinner {
+            display: inline-block; width: 16px; height: 16px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+            vertical-align: middle; margin-right: 0.4rem;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+<aside class="sidebar">
+    <div class="sidebar-brand"><h2>UserAgentTool</h2></div>
+    <nav class="nav-section">
+        <a href="{% url 'dashboard' %}" class="nav-item"><i class="fa-solid fa-grid-2"></i> Dashboard</a>
+        <a href="{% url 'user_agent' %}" class="nav-item"><i class="fa-solid fa-robot"></i> User Agent</a>
+        <a href="{% url 'billing' %}" class="nav-item active"><i class="fa-solid fa-credit-card"></i> Billing</a>
+        <a href="{% url 'settings' %}" class="nav-item"><i class="fa-solid fa-gear"></i> Settings</a>
+    </nav>
+    <div class="sidebar-footer">
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+        </form>
+    </div>
+</aside>
+
+<main class="main-content">
+    <div class="page-header">
+        <h1><i class="fa-solid fa-credit-card"></i> Billing</h1>
+        <p>Subscribe to a plan to unlock the User Agent Generator.</p>
+    </div>
+
+    {% if active_sub %}
+    <div class="status-card active">
+        <h3><i class="fa-solid fa-circle-check" style="color:#22c55e;"></i> Active Subscription</h3>
+        <div class="detail-row">
+            <span>Plan: <strong>{{ active_sub.get_plan_display }}</strong></span>
+            <span>Amount: <strong>{{ active_sub.amount }} Taka</strong></span>
+            <span>Started: <strong>{{ active_sub.start_date|date:"M d, Y" }}</strong></span>
+            <span>Expires: <strong>{{ active_sub.end_date|date:"M d, Y" }}</strong></span>
+        </div>
+    </div>
+    {% endif %}
+
+    {% if pending_sub %}
+    <div class="status-card pending">
+        <h3><i class="fa-solid fa-clock" style="color:#f59e0b;"></i> Subscription Pending</h3>
+        <div class="detail-row">
+            <span>Plan: <strong>{{ pending_sub.get_plan_display }}</strong></span>
+            <span>Amount: <strong>{{ pending_sub.amount }} Taka</strong></span>
+            <span>Transaction ID: <strong>{{ pending_sub.transaction_id }}</strong></span>
+            <span>Submitted: <strong>{{ pending_sub.created_at|date:"M d, Y H:i" }}</strong></span>
+        </div>
+        <p style="margin-top:0.75rem; color:#f59e0b; font-size:0.85rem;">Your subscription is under review. You'll get access once an admin approves it.</p>
+    </div>
+    {% endif %}
+
+    {% if not active_sub %}
+    <div class="plans-grid">
+        <div class="plan-card">
+            <div class="plan-name">Monthly</div>
+            <div class="plan-price">৳500</div>
+            <div class="plan-duration">per month</div>
+            <div class="plan-desc">Full access to all features for 30 days. Cancel anytime.</div>
+            <button class="subscribe-btn" onclick="openSubscribe('monthly', 500)" {% if pending_sub %}disabled{% endif %}>
+                <i class="fa-solid fa-rocket"></i> Subscribe
+            </button>
+        </div>
+
+        <div class="plan-card featured">
+            <div class="plan-name">6 Months</div>
+            <div class="plan-price">৳2,500</div>
+            <div class="plan-duration">for 6 months</div>
+            <div class="plan-desc">Save ৳500 compared to monthly. Uninterrupted access for half a year.</div>
+            <button class="subscribe-btn" onclick="openSubscribe('6months', 2500)" {% if pending_sub %}disabled{% endif %}>
+                <i class="fa-solid fa-rocket"></i> Subscribe
+            </button>
+        </div>
+
+        <div class="plan-card">
+            <div class="plan-name">12 Months</div>
+            <div class="plan-price">৳3,000</div>
+            <div class="plan-duration">for 12 months</div>
+            <div class="plan-desc">Best value! Save ৳3,000 vs monthly. A full year of unlimited access.</div>
+            <button class="subscribe-btn" onclick="openSubscribe('12months', 3000)" {% if pending_sub %}disabled{% endif %}>
+                <i class="fa-solid fa-rocket"></i> Subscribe
+            </button>
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="payment-info">
+        <h3><i class="fa-solid fa-circle-info"></i> How to Pay</h3>
+        <div class="payment-badges">
+            <span class="payment-badge"><i class="fa-solid fa-mobile-screen"></i> bKash</span>
+            <span class="payment-badge"><i class="fa-solid fa-mobile-screen"></i> Nagad</span>
+        </div>
+        <p style="color:#94a3b8; font-size:0.85rem; margin-bottom:1rem;">Send Money only. No cash-out or payment option.</p>
+
+        <div class="payment-step">
+            <span class="step-num">1</span>
+            <div>Go to your bKash or Nagad app and choose <strong>Send Money</strong>.</div>
+        </div>
+        <div class="payment-step">
+            <span class="step-num">2</span>
+            <div>Enter this number:<br><span class="payment-number">01742430482</span></div>
+        </div>
+        <div class="payment-step">
+            <span class="step-num">3</span>
+            <div>Enter the amount for your chosen plan and send.</div>
+        </div>
+        <div class="payment-step">
+            <span class="step-num">4</span>
+            <div>Copy the <strong>Transaction ID</strong> from the confirmation message.</div>
+        </div>
+        <div class="payment-step">
+            <span class="step-num">5</span>
+            <div>Click <strong>Subscribe</strong> on your chosen plan above and paste the Transaction ID.</div>
+        </div>
+    </div>
+</main>
+
+<div class="modal-overlay" id="subscribe-modal">
+    <div class="modal-box">
+        <div id="modal-form-content">
+            <h3>Confirm Subscription</h3>
+            <div class="modal-plan" id="modal-plan-label"></div>
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input type="text" id="sub-phone" placeholder="01XXXXXXXXX" maxlength="15">
+            </div>
+            <div class="form-group">
+                <label>Transaction ID</label>
+                <input type="text" id="sub-trxid" placeholder="e.g. TXN123456789">
+            </div>
+            <div class="modal-error" id="modal-error"></div>
+            <div class="modal-actions">
+                <button class="btn-cancel" onclick="closeSubscribe()">Cancel</button>
+                <button class="btn-submit" id="btn-submit" onclick="submitSubscribe()">
+                    <i class="fa-solid fa-paper-plane"></i> Submit
+                </button>
+            </div>
+        </div>
+        <div class="success-message" id="modal-success">
+            <i class="fa-solid fa-circle-check"></i>
+            <h4>Subscription Submitted!</h4>
+            <p>Your subscription is now pending admin approval. You'll be notified once it's active.</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    let selectedPlan = '';
+    let selectedAmount = 0;
+
+    function openSubscribe(plan, amount) {
+        selectedPlan = plan;
+        selectedAmount = amount;
+        document.getElementById('modal-plan-label').textContent = plan + ' — ' + amount + ' Taka';
+        document.getElementById('sub-phone').value = '';
+        document.getElementById('sub-trxid').value = '';
+        document.getElementById('modal-error').style.display = 'none';
+        document.getElementById('modal-form-content').style.display = 'block';
+        document.getElementById('modal-success').style.display = 'none';
+        document.getElementById('subscribe-modal').classList.add('show');
+    }
+
+    function closeSubscribe() {
+        document.getElementById('subscribe-modal').classList.remove('show');
+    }
+
+    async function submitSubscribe() {
+        const phone = document.getElementById('sub-phone').value.trim();
+        const trxid = document.getElementById('sub-trxid').value.trim();
+        const errEl = document.getElementById('modal-error');
+        const btn = document.getElementById('btn-submit');
+
+        errEl.style.display = 'none';
+
+        if (!phone) { errEl.textContent = 'Phone number is required.'; errEl.style.display = 'block'; return; }
+        if (!trxid) { errEl.textContent = 'Transaction ID is required.'; errEl.style.display = 'block'; return; }
+
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner"></span> Submitting...';
+
+        try {
+            const resp = await fetch('/api/subscribe/', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ plan: selectedPlan, phone_number: phone, transaction_id: trxid })
+            });
+            const data = await resp.json();
+            if (!resp.ok) {
+                errEl.textContent = data.error || 'Something went wrong.';
+                errEl.style.display = 'block';
+            } else {
+                document.getElementById('modal-form-content').style.display = 'none';
+                document.getElementById('modal-success').style.display = 'block';
+                setTimeout(() => { window.location.reload(); }, 3000);
+            }
+        } catch (e) {
+            errEl.textContent = 'Network error. Try again.';
+            errEl.style.display = 'block';
+        }
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Submit';
+    }
+
+    document.getElementById('subscribe-modal').addEventListener('click', function(e) {
+        if (e.target === this) closeSubscribe();
+    });
+</script>
+</body>
+</html>
